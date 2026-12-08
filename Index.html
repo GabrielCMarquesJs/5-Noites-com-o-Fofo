@@ -1,6 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
-<meta name="claude:viewport-fit-sides" content="cover">
 <title>5 Noites com o Fofo</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Special+Elite&family=VT323&display=swap">
 <style>
@@ -15,8 +14,7 @@
 }
 html,body{height:100%}
 body{background:var(--breu);color:var(--osso);font-family:var(--texto);overflow:hidden;-webkit-user-select:none;user-select:none}
-#app{position:relative;height:100%;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;
-  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#app{position:relative;height:100%;display:flex;flex-direction:column;box-sizing:border-box;padding:0}
 #area{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 canvas#jogo{display:block;background:#000;touch-action:none;box-shadow:0 0 0 2px var(--madeira),0 0 40px #000}
 #controles{display:flex;flex-direction:column;gap:6px;width:100%;max-width:900px;margin:0 auto}
@@ -64,17 +62,6 @@ p{margin:0;line-height:1.6;font-size:15px;max-width:58ch}
 
 <div id="app">
   <div id="area"><canvas id="jogo" width="1280" height="720" aria-label="Tela do jogo: sala do guarda e câmeras da casa do Fofo"></canvas></div>
-  <div id="controles">
-    <div id="cams"></div>
-    <div id="botoes">
-      <button class="ctl porta" id="b-pe" style="grid-area:pe" aria-pressed="false">Porta esquerda<small>tecla A</small></button>
-      <button class="ctl" id="b-le" style="grid-area:le" aria-pressed="false">Luz esquerda<small>tecla Q</small></button>
-      <button class="ctl" id="b-cam" style="grid-area:cam" aria-pressed="false">Câmeras<small>espaço</small></button>
-      <button class="ctl" id="b-lan" style="grid-area:lan" aria-pressed="false">Lanterna (segure)<small>tecla F</small></button>
-      <button class="ctl" id="b-ld" style="grid-area:ld" aria-pressed="false">Luz direita<small>tecla E</small></button>
-      <button class="ctl porta" id="b-pd" style="grid-area:pd" aria-pressed="false">Porta direita<small>tecla D</small></button>
-    </div>
-  </div>
   <div id="tela"></div>
   <div id="topo">
     <button class="mini" id="b-som">Som: ligado</button>
@@ -301,10 +288,23 @@ function desenhaBatedor(c,t,golpe=0){
   for(let i=-2;i<=1;i++){const fx=hx+(i+0.5)*pr*0.55;linha(c,[[fx,hy-pr*0.6],[fx+i*4,hy-pr*0.6-46-golpe*12],[fx+i*7+6,hy-pr*0.6-72-golpe*16]],'#7b7e63',5+golpe*2)}
 }
 
+function facaFura(c,t){
+  const bal=Math.sin(t*1.3+1)*6;
+  c.save();c.translate(168+bal,-86);c.rotate(0.22+Math.sin(t*1.3)*0.03);
+  linha(c,[[0,6],[0,-34]],'#2a190f',11);
+  linha(c,[[-15,-36],[15,-36]],'#8a8d90',6);
+  poli(c,[[-9,-38],[9,-38],[8,-170],[-1,-198],[-9,-168]],'#d4d8db');
+  poli(c,[[2,-40],[9,-38],[8,-170],[-1,-198],[1,-120]],'#9ea3a7');
+  linha(c,[[-4,-44],[-4,-165]],'#ffffffaa',2);
+  poli(c,[[-9,-120],[9,-116],[8,-170],[-1,-198],[-9,-168]],'#8f0f14cc');
+  [[-5,-122,40],[3,-118,26],[-1,-150,18]].forEach(([x,y,l])=>linha(c,[[x,y],[x,y+l]],'#7a0a0e',3));
+  elipse(c,0,-6,12,10,'#9a9987');
+  c.restore();
+}
 function criatura(c,qual,x,y,s,t,op){c.save();c.translate(x,y);c.scale(s,s);
   if(qual==='fura')c.scale(0.7,1.28);
   if(op&&op.virar)c.scale(1,-1);
-  if(qual==='fura')desenhaFura(c,t,op&&op.boca);else if(qual==='xupista')desenhaXupista(c,t,op&&op.boca);
+  if(qual==='fura'){desenhaFura(c,t,op&&op.boca);facaFura(c,t)}else if(qual==='xupista')desenhaXupista(c,t,op&&op.boca);
   else if(qual==='pendurado')desenhaPendurado(c,t,op&&op.boca);else if(qual==='batedor')desenhaBatedor(c,t,op&&op.golpe);
   else desenhaFofo(c,t,op||{});c.restore()}
 
@@ -530,6 +530,7 @@ function desenhaCamera(){
     if(!f.saiu&&!f.naSala&&f.raiva>=67)criatura(c,'fofo',610,660,1.08,t,{boca:0.6});
   }
   Object.values(G.bichos).forEach(b=>{if(b.onde===id){const[x,y,s]=SALAS[id][b.id];criatura(c,b.id,x,y,s,t,{boca:0.2})}});
+  if(G.visagem.dur>0&&G.visagem.cam===id)criatura(c,'fofo',760+Math.sin(t*0.9)*8,650,0.95,t,{boca:0.3,alfa:0.5+Math.sin(t*11)*0.12});
   if(id==='sotao'&&G.pendurado.estado==='espera')criatura(c,'pendurado',560,70,0.8,t,{virar:true,boca:0.2});
   if(id==='sala'&&G.batedor.ativo){const gp=(G.batedor.fase*0.9)%1;c.save();c.beginPath();c.rect(730,110,120,150);c.clip();criatura(c,'batedor',780,340,0.5,t,{golpe:gp<0.3?Math.sin(gp/0.3*Math.PI):0});c.restore()}
   c.restore();
@@ -539,8 +540,8 @@ function desenhaCamera(){
   chuvisco(0.07+G.estatica*0.85+(Math.random()<0.015?0.14:0));
   ret(c,0,(t*90)%860-120,W,60,'rgba(190,255,210,.045)');
   c.strokeStyle='#cfe8d8aa';c.lineWidth=3;c.strokeRect(18,18,W-36,H-36);
-  texto(c,`CAM ${SALAS[id].num}  ${SALAS[id].nome.toUpperCase()}`,44,656,46,'#e4f5e8');
-  if(Math.sin(t*4)>0)elipse(c,52,606,10,10,'#e2282d');texto(c,'AO VIVO',72,607,30,'#e4f5e8');
+  texto(c,`CAM ${SALAS[id].num}  ${SALAS[id].nome.toUpperCase()}`,44,596,46,'#e4f5e8');
+  if(Math.sin(t*4)>0)elipse(c,52,546,10,10,'#e2282d');texto(c,'AO VIVO',72,547,30,'#e4f5e8');
   if(id==='quarto'&&(G.fofo.saiu||G.fofo.naSala))texto(c,'A CADEIRA ESTÁ VAZIA',640,120,40,'#ff6a6a','center');
   // mapa
   ret(c,MAPA.x,MAPA.y,MAPA.w,MAPA.h,'rgba(3,10,6,.78)');texto(c,'PLANTA DA CASA',MAPA.x+MAPA.w-12,MAPA.y+16,22,'#8fbf9d','right');
@@ -553,14 +554,14 @@ function desenhaCamera(){
 /* ========== regras ========== */
 const SEG_HORA=45;
 const NOITES=[
-  {fura:3,xupista:2,fofo:0,pend:0,bat:0,quebra:22,passo:5.4,ataque:13,sair:2.5,fofoLim:6.5,base:0.080},
-  {fura:5,xupista:5,fofo:3,pend:4,bat:0,quebra:22,passo:5.0,ataque:10.5,sair:3,fofoLim:6,base:0.085},
-  {fura:8,xupista:7,fofo:5,pend:7,bat:4,quebra:22,passo:4.7,ataque:8.5,sair:3.4,fofoLim:5.2,base:0.090},
-  {fura:11,xupista:11,fofo:8,pend:10,bat:8,quebra:17,passo:4.4,ataque:7,sair:3.8,fofoLim:4.6,base:0.095},
-  {fura:14,xupista:14,fofo:11,pend:13,bat:12,quebra:13,passo:4.0,ataque:5.8,sair:4.2,fofoLim:4,base:0.100}
+  {fura:3,xupista:2,fofo:2,pend:0,bat:0,quebra:22,passo:5.4,ataque:13,sair:2.5,fofoLim:6.5,base:0.080},
+  {fura:5,xupista:5,fofo:6,pend:4,bat:0,quebra:22,passo:5.0,ataque:10.5,sair:3,fofoLim:6,base:0.085},
+  {fura:8,xupista:7,fofo:9,pend:7,bat:4,quebra:22,passo:4.7,ataque:8.5,sair:3.4,fofoLim:5.2,base:0.090},
+  {fura:11,xupista:11,fofo:12,pend:10,bat:8,quebra:17,passo:4.4,ataque:7,sair:3.8,fofoLim:4.6,base:0.095},
+  {fura:14,xupista:14,fofo:16,pend:13,bat:12,quebra:13,passo:4.0,ataque:5.8,sair:4.2,fofoLim:4,base:0.100}
 ];
 const BILHETES=[
-  ['Se você está lendo isto, pegou o serviço. Esta é a casa do Fofo, um velho esquisito que sumiu aqui dentro e nunca foi achado.','Olhe as câmeras. De vez em quando, acenda as luzes das portas. Se tiver alguma coisa ali, feche e só abra depois que ela for embora. A energia é pouca.'],
+  ['Se você está lendo isto, pegou o serviço. Esta é a casa do Fofo, um velho esquisito que sumiu aqui dentro e nunca foi achado.','Olhe as câmeras. De vez em quando, acenda as luzes das portas. Se tiver alguma coisa ali, feche e só abra depois que ela for embora. A energia é pouca. O Fofo dorme na câmera 1, mas acorda se você demorar para olhar.'],
   ['O Fofo acordou. Fique de olho no quarto dele, a câmera 1. Olhar para ele faz o velho se acalmar.','Se a cadeira ficar vazia e você ouvir uma risada, saia das câmeras e segure a lanterna em cima dele. Ah, e se algo descer do teto da sala, faça o mesmo antes de 5 segundos, ou você não se mexe mais.'],
   ['Elas aprenderam o caminho. Ouvi o Fura Caxumba arrastando a roupa pelo corredor oeste a noite inteira.','O Xupista subiu do porão e sempre vem pela porta da direita. Agora tem alguém batendo na janela da sala. Pisque as luzes até ele ir embora, senão o vidro quebra.'],
   ['Não deixe as portas fechadas à toa. A casa bebe a energia.','E não demore nas câmeras. Eles chegam mais rápido agora.'],
@@ -570,8 +571,8 @@ const MORTES={
   fura:['O Fura Caxumba pegou você','Ele vem pelo corredor oeste. Acenda a luz esquerda e feche a porta quando ele aparecer.'],
   xupista:['O Xupista pegou você','Ele vem pelo corredor leste. Acenda a luz direita e feche a porta quando ele aparecer.'],
   fofo:['O Fofo pegou você','Olhe a câmera 1 com frequência. Se ele entrar na sala, saia das câmeras e segure a lanterna até ele sumir.'],
-  pendurado:['Você ficou paralisado','O Pendurado ficou mais de 5 segundos na sala. Segure a lanterna em cima dele assim que ele aparecer.'],
-  batedor:['A janela quebrou','O Batedor bateu até quebrar o vidro. Pisque as luzes (ligue e desligue) para afastá-lo da janela.'],
+  pendurado:['Você ficou paralisado','O ZeMiau ficou mais de 5 segundos na sala. Segure a lanterna em cima dele assim que ele aparecer.'],
+  batedor:['A janela quebrou','O Nabuco bateu até quebrar o vidro. Pisque as luzes (ligue e desligue) para afastá-lo da janela.'],
   apagao:['A energia acabou','Use portas, luzes e câmeras só quando precisar. Cada coisa ligada gasta mais.']
 };
 const GRAFO={
@@ -580,7 +581,7 @@ const GRAFO={
 };
 const G={tela:'menu',noite:1,t:0,relogio:0,pausado:false,energia:100,pan:160,panAlvo:160,
   portas:{E:{fechada:false,p:0},D:{fechada:false,p:0}},luzes:{E:false,D:false},camAberta:false,camT:0,cam:'sala',estatica:0,lanterna:false,
-  bichos:{},fofo:{},pendurado:{estado:'off'},batedor:{ativo:false,cool:0},paralisia:0,apagao:null,assassino:null,sustoT:0,aviso:'',avisoT:0};
+  bichos:{},fofo:{},visagem:{dur:0},pendurado:{estado:'off'},batedor:{ativo:false,cool:0},paralisia:0,apagao:null,assassino:null,sustoT:0,aviso:'',avisoT:0};
 function reinicia(n){
   const N=NOITES[n-1];
   Object.assign(G,{noite:n,t:0,energia:100,pan:160,panAlvo:160,camAberta:false,camT:0,cam:'sala',estatica:0,lanterna:false,apagao:null,assassino:null,pausado:false,aviso:'',avisoT:0});
@@ -588,8 +589,8 @@ function reinicia(n){
   const b=(id,lado,onde)=>({id,lado,onde,inicio:onde,nivel:N[id],mt:N.passo+4+Math.random()*4,ataque:0,bloq:0,bateu:false,visto:false});
   G.bichos={fura:b('fura','E','sotao'),xupista:b('xupista','D','porao')};
   G.fofo={raiva:0,saiu:false,espera:0,naSala:false,salaT:0,luz:0,limite:N.fofoLim};
-  G.paralisia=0;G.pendurado={estado:'off',t:22+Math.random()*10,salaT:0,luz:0,avisado:false};G.batedor={ativo:false,t:20+Math.random()*10,rach:0,fase:0,ultimo:-1,cool:0,avisado:false};
-  if(n===1)avisar('Acenda as luzes para olhar as portas. Abra as câmeras para vigiar a casa.',9);
+  G.visagem={t:12+Math.random()*8,cam:null,dur:0};G.paralisia=0;G.pendurado={estado:'off',t:22+Math.random()*10,salaT:0,luz:0,avisado:false};G.batedor={ativo:false,t:20+Math.random()*10,rach:0,fase:0,ultimo:-1,cool:0,avisado:false};
+  if(n===1)avisar('Toque nos botões ao lado das portas para acender a luz e fechar. A barra embaixo abre as câmeras.',9);
 }
 function avisar(t,s=4){G.aviso=t;G.avisoT=s}
 const jogando=()=>G.tela==='jogo'&&!G.pausado;
@@ -647,6 +648,7 @@ function atualizaJogo(dt){
       if(b.mt<=0){b.mt=N.passo*(0.8+Math.random()*0.4);if(Math.random()*20<b.nivel+extra)move(b,sorteia(GRAFO[b.id][b.onde]))}
     }
   }
+  const V=G.visagem;if(V.dur>0)V.dur-=dt;else{V.t-=dt;if(V.t<=0){V.cam=sorteia(['sala','cozinha','corredorO','corredorL','sotao','porao']);V.dur=3+Math.random()*3;V.t=Math.max(8,22-G.noite*2.5)+Math.random()*10;if(G.camAberta&&G.cam===V.cam)G.estatica=0.8}}
   const P=G.pendurado;
   if(N.pend>0){
     if(P.estado==='off'){P.t-=dt;if(P.t<=0){if(Math.random()*20<N.pend+extra){P.estado='espera';P.t=5+Math.random()*3}else P.t=8+Math.random()*5}}
@@ -678,7 +680,7 @@ function atualizaJogo(dt){
   }else if(N.fofo>0){
     if(f.saiu){f.espera+=dt;if(f.espera>3){f.naSala=true;f.salaT=0;f.luz=0;G.panAlvo=160;Som.risada();if(G.noite<=2)avisar('Uma risada... Saia das câmeras e segure a lanterna!',f.limite)}}
     else if(G.camAberta&&G.cam==='quarto')f.raiva=Math.max(0,f.raiva-16*dt);
-    else{f.raiva+=(N.fofo+extra)*0.19*dt;if(f.raiva>=100){f.raiva=100;f.saiu=true;f.espera=0}}
+    else{f.raiva+=(N.fofo+extra)*0.24*dt;if(f.raiva>=100){f.raiva=100;f.saiu=true;f.espera=0}}
   }
 }
 function susto(quem,motivo){
@@ -712,8 +714,8 @@ function mostra(nome){
     <dt>Energia</dt><dd>Portas, luzes, câmeras e lanterna gastam energia. Se zerar, tudo se apaga.</dd>
     <dt>Fura Caxumba</dt><dd>Vem pela esquerda. Acenda a luz e feche a porta se ela estiver ali.</dd>
     <dt>Xupista</dt><dd>Vem pela direita. Mesma regra, na porta da direita.</dd>
-    <dt>Fofo</dt><dd>A partir da noite 2, vigie a câmera 1. Se ele aparecer na sala, segure a lanterna.</dd><dt>Pendurado</dt><dd>Desce do teto da sala (noite 2 em diante). Se ficar 5 segundos, você paralisa e perde. Segure a lanterna nele.</dd><dt>Batedor</dt><dd>Bate na janela (noite 3 em diante) até quebrar. Pisque as luzes, ligando e desligando, para afastá-lo.</dd>
-    <dt>Teclado</dt><dd>A e D: portas. Q e E: luzes. Espaço: câmeras. 1 a 7: trocar câmera. F: lanterna. P: pausa.</dd>
+    <dt>Fofo</dt><dd>Vigie a câmera 1 com frequência. Ele também aparece de relance em outras câmeras. Se entrar na sala, segure a lanterna.</dd><dt>ZeMiau</dt><dd>Desce do teto da sala (noite 2 em diante). Se ficar 5 segundos, você paralisa e perde. Segure a lanterna nele.</dd><dt>Nabuco</dt><dd>Bate na janela (noite 3 em diante) até quebrar. Pisque as luzes, ligando e desligando, para afastá-lo.</dd>
+    <dt>Controles</dt><dd>Toque nos botões vermelho (porta) e amarelo (luz) ao lado de cada porta. A barra transparente embaixo abre as câmeras; nelas, toque na planta para trocar. Com algo na sala, segure a tela para usar a lanterna. Teclado: A e D portas, Q e E luzes, Espaço câmeras, 1 a 7 trocam câmera, F lanterna, P pausa.</dd>
   </dl><div class="acoes">${bt('menu','Voltar',true)}</div>`;
   if(nome==='intro'){const b=BILHETES[G.noite-1];h=`<h2>Noite ${G.noite}</h2><div class="bilhete"><p>${b[0]}</p><p style="text-align:left">${b[1]}</p><p>Zé, o guarda anterior</p></div><div class="acoes">${bt('turno','Começar o turno',true)}${bt('menu','Menu')}</div>`}
   if(nome==='pausa')h=`<h2>Jogo pausado</h2><div class="acoes">${bt('voltar','Voltar ao turno',true)}${bt('menu','Sair para o menu')}</div>`;
@@ -739,13 +741,6 @@ function pausar(){if(!jogando())return;G.pausado=true;G.lanterna=false;Som.silen
 tela.addEventListener('click',e=>{const b=e.target.closest('[data-acao]');if(b)acao(b.dataset.acao)});
 
 /* ========== controles ========== */
-ORDEM.forEach(id=>{const b=document.createElement('button');b.className='cam';b.id='cam-'+id;b.textContent=`${SALAS[id].num} ${SALAS[id].curto}`;b.title=SALAS[id].nome;b.addEventListener('click',()=>{mudaCam(id);atualizaBotoes()});$('cams').appendChild(b)});
-const toque=(id,fn)=>$(id).addEventListener('click',()=>{Som.iniciar();fn();atualizaBotoes()});
-toque('b-pe',()=>alternaPorta('E'));toque('b-pd',()=>alternaPorta('D'));toque('b-le',()=>alternaLuz('E'));toque('b-ld',()=>alternaLuz('D'));toque('b-cam',alternaCam);
-const bl=$('b-lan');
-bl.addEventListener('pointerdown',e=>{e.preventDefault();Som.iniciar();try{bl.setPointerCapture(e.pointerId)}catch(_){}lanterna(true)});
-['pointerup','pointercancel','lostpointercapture','blur'].forEach(ev=>bl.addEventListener(ev,()=>lanterna(false)));
-bl.addEventListener('contextmenu',e=>e.preventDefault());
 $('b-som').addEventListener('click',()=>{Som.iniciar();Som.ligado=!Som.ligado;if(Som.saida)Som.saida.gain.value=Som.ligado?0.8:0;$('b-som').textContent='Som: '+(Som.ligado?'ligado':'desligado')});
 $('b-cheia').addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p)p.catch(()=>{})}catch(e){}});
 $('b-pausa').addEventListener('click',pausar);
@@ -769,10 +764,11 @@ function ponto(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)
 let arrasto=null;
 cv.addEventListener('pointerdown',e=>{
   Som.iniciar();if(!livre())return;const p=ponto(e);
+  if(p.x>=BARRA.x-10&&p.x<=BARRA.x+BARRA.w+10&&p.y>=BARRA.y-10){alternaCam();atualizaBotoes();return}
   if(G.camAberta){for(const id of ORDEM){const q=retMapa(id);if(p.x>=q.x&&p.x<=q.x+q.w&&p.y>=q.y&&p.y<=q.y+q.h){mudaCam(id);atualizaBotoes();return}}return}
   const x=p.x+G.pan;
   for(const l of['E','D']){const I=INTERRUPTORES[l];if(x>=I.x-12&&x<=I.x+88&&p.y>=I.y&&p.y<=I.y+176){p.y<I.y+88?alternaPorta(l):alternaLuz(l);atualizaBotoes();return}}
-  if(G.fofo.naSala&&x>640&&x<960&&p.y>150){lanterna(true);try{cv.setPointerCapture(e.pointerId)}catch(_){}return}
+  if(G.fofo.naSala||G.pendurado.estado==='sala'){lanterna(true);try{cv.setPointerCapture(e.pointerId)}catch(_){}return}
   if(p.x>=505-G.pan&&x<=675&&p.y>=462&&p.y<=590){abreCam();atualizaBotoes();return}
   arrasto={x:p.x,pan:G.pan};try{cv.setPointerCapture(e.pointerId)}catch(_){}
 });
@@ -786,21 +782,23 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pausar();S
 
 let estadoBotoes='';
 function atualizaBotoes(){
-  const on=livre();
-  const chave=[on,G.tela,G.pausado,G.portas.E.fechada,G.portas.D.fechada,G.luzes.E,G.luzes.D,G.camAberta,G.cam,G.lanterna].join();
-  if(chave===estadoBotoes)return;estadoBotoes=chave;
-  const set=(id,p)=>{const b=$(id);b.disabled=!on;b.setAttribute('aria-pressed',p)};
-  set('b-pe',G.portas.E.fechada);set('b-pd',G.portas.D.fechada);set('b-le',G.luzes.E);set('b-ld',G.luzes.D);set('b-cam',G.camAberta);set('b-lan',G.lanterna);
-  $('cams').style.visibility=on&&G.camAberta?'visible':'hidden';
-  ORDEM.forEach(id=>$('cam-'+id).setAttribute('aria-pressed',G.cam===id));
-  $('b-pausa').hidden=!jogando();
-  $('controles').style.display=(G.tela==='jogo'||G.tela==='susto')?'':'none';
-  ajusta();
+  const chave=[G.tela,G.pausado].join();if(chave===estadoBotoes)return;estadoBotoes=chave;
+  $('b-pausa').hidden=!jogando();ajusta();
 }
 function ajusta(){const a=$('area'),w=a.clientWidth,h=a.clientHeight,l=Math.max(0,Math.min(w,h*16/9));cv.style.width=l+'px';cv.style.height=l*9/16+'px'}
 addEventListener('resize',ajusta);
 
 /* ========== desenho geral ========== */
+const BARRA={x:440,y:648,w:400,h:44};
+function barraCam(){
+  const c=ctx,B=BARRA,sobe=!G.camAberta;c.save();
+  c.fillStyle='rgba(255,255,255,.10)';c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2.5;
+  c.beginPath();if(c.roundRect)c.roundRect(B.x,B.y,B.w,B.h,7);else c.rect(B.x,B.y,B.w,B.h);c.fill();c.stroke();
+  c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=3.5;c.lineCap='round';c.lineJoin='round';
+  const cx=B.x+B.w/2;
+  for(let k=0;k<2;k++){const y=B.y+(sobe?19:13)+k*(sobe?9:9),d=sobe?-9:9;c.beginPath();c.moveTo(cx-38,y-d);c.lineTo(cx,y);c.lineTo(cx+38,y-d);c.stroke()}
+  c.restore();
+}
 let casa=null;
 function montaCasa(){
   const c=(casa=novaTela(W,H)).getContext('2d'),r=semente(4);
@@ -824,7 +822,7 @@ function desenha(){
   if(G.tela==='jogo'){
     desenhaSalaGuarda();
     if(G.camT>0.01){ctx.save();ctx.translate(0,(1-G.camT)*H);ret(ctx,0,0,W,H,'#000');desenhaCamera();ctx.restore()}
-    hud();
+    hud();if(!G.apagao&&!(G.paralisia>0))barraCam();
   }else if(G.tela==='susto'){
     const k=G.sustoT,q=G.assassino,s=1.3+Math.min(1,k*4)*1.7+Math.sin(k*30)*0.12;
     ctx.save();ctx.translate(-160,0);ctx.drawImage(fundoSala,0,0);ctx.restore();ret(ctx,0,0,W,H,Math.sin(k*38)>0.4?'rgba(110,0,0,.75)':'rgba(0,0,0,.82)');
@@ -841,7 +839,7 @@ function desenha(){
 function hud(){
   const c=ctx,h=Math.floor(G.t/SEG_HORA);
   c.save();c.shadowColor='#000';c.shadowBlur=8;
-  texto(c,`${h===0?12:h} AM`,W-44,52,54,'#f2ead2','right');texto(c,`NOITE ${G.noite}`,W-44,92,34,'#f2ead2','right');
+  texto(c,`${h===0?12:h} AM`,W-44,92,54,'#f2ead2','right');texto(c,`NOITE ${G.noite}`,W-44,132,34,'#f2ead2','right');
   const uso=1+G.portas.E.fechada+G.portas.D.fechada+G.luzes.E+G.luzes.D+G.camAberta+G.lanterna;
   const ex=44,ey=G.camAberta?52:640;
   texto(c,`ENERGIA ${Math.ceil(G.energia)}%`,ex,ey,48,G.energia<20?'#ff5a5a':'#f2ead2');
@@ -850,6 +848,7 @@ function hud(){
   if(G.pendurado.estado==='sala'&&G.camAberta&&Math.sin(G.relogio*10)>0)texto(c,'ALGO ENTROU NA SALA!',640,210,40,'#ff5a5a','center');
   if(G.batedor.ativo&&G.camAberta&&Math.sin(G.relogio*10)>0)texto(c,'BATIDAS NA JANELA!',640,250,40,'#ff5a5a','center');
   if(G.paralisia>0){ret(c,0,0,W,H,'rgba(0,0,24,.4)');texto(c,'PARALISADO',640,360,96,'#cfe0ff','center')}
+  if((G.fofo.naSala||G.pendurado.estado==='sala')&&!G.camAberta&&Math.sin(G.relogio*6)>-0.3)texto(c,'SEGURE A TELA (OU A TECLA F): LANTERNA!',640,200,34,'#ff9a5a','center');
   if(G.avisoT>0)texto(c,G.aviso,640,G.camAberta?150:130,31,'#ffd98a','center','VT323',820);
   c.restore();
 }

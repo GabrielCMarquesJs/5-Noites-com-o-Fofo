@@ -505,7 +505,7 @@ function desenhaSalaGuarda(){
   else{
     const f=0.5+Math.sin(t*9)*0.015+(Math.random()<0.012?0.2:0);
     const g=c.createRadialGradient(969-G.pan,500,60,800-G.pan,430,950);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${f+0.22})`);ret(c,0,0,W,H,g);
-    if(G.lanterna){const x=800-G.pan,gl=c.createRadialGradient(x,390,20,x,390,330);gl.addColorStop(0,'rgba(255,246,200,.42)');gl.addColorStop(1,'rgba(255,246,200,0)');c.save();c.globalCompositeOperation='lighter';ret(c,0,0,W,H,gl);c.restore()}
+    if(G.lanterna){const x=800-G.pan,gl=c.createRadialGradient(x,390,20,x,390,330);gl.addColorStop(0,'rgba(255,246,200,.42)');gl.addColorStop(1,'rgba(255,246,200,0)');c.save();c.globalCompositeOperation='lighter';ret(c,0,0,W,H,gl);const gj=c.createRadialGradient(800-G.pan,230,10,800-G.pan,230,230);gj.addColorStop(0,'rgba(255,250,220,.5)');gj.addColorStop(1,'rgba(255,250,220,0)');ret(c,0,0,W,H,gj);c.restore()}
   }
 }
 
@@ -563,7 +563,7 @@ const NOITES=[
 const BILHETES=[
   ['Se você está lendo isto, pegou o serviço. Esta é a casa do Fofo, um velho esquisito que sumiu aqui dentro e nunca foi achado.','Olhe as câmeras. De vez em quando, acenda as luzes das portas. Se tiver alguma coisa ali, feche e só abra depois que ela for embora. A energia é pouca. O Fofo dorme na câmera 1, mas acorda se você demorar para olhar.'],
   ['O Fofo acordou. Fique de olho no quarto dele, a câmera 1. Olhar para ele faz o velho se acalmar.','Se a cadeira ficar vazia e você ouvir uma risada, saia das câmeras e segure a lanterna em cima dele. Ah, e se algo descer do teto da sala, faça o mesmo antes de 5 segundos, ou você não se mexe mais.'],
-  ['Elas aprenderam o caminho. Ouvi o Fura Caxumba arrastando a roupa pelo corredor oeste a noite inteira.','O Xupista subiu do porão e sempre vem pela porta da direita. Agora tem alguém batendo na janela da sala. Pisque as luzes até ele ir embora, senão o vidro quebra.'],
+  ['Elas aprenderam o caminho. Ouvi o Fura Caxumba arrastando a roupa pelo corredor oeste a noite inteira.','O Xupista subiu do porão e sempre vem pela porta da direita. Agora tem alguém batendo na janela da sala. Aponte a lanterna para a janela ou pisque as luzes até ele ir embora, senão o vidro quebra.'],
   ['Não deixe as portas fechadas à toa. A casa bebe a energia.','E não demore nas câmeras. Eles chegam mais rápido agora.'],
   ['Última noite. Os quatro querem você.','Se o dia nascer e você ainda estiver aí, vá embora e nunca mais volte nesta casa.']
 ];
@@ -572,7 +572,7 @@ const MORTES={
   xupista:['O Xupista pegou você','Ele vem pelo corredor leste. Acenda a luz direita e feche a porta quando ele aparecer.'],
   fofo:['O Fofo pegou você','Olhe a câmera 1 com frequência. Se ele entrar na sala, saia das câmeras e segure a lanterna até ele sumir.'],
   pendurado:['Você ficou paralisado','O ZeMiau ficou mais de 5 segundos na sala. Segure a lanterna em cima dele assim que ele aparecer.'],
-  batedor:['A janela quebrou','O Nabuco bateu até quebrar o vidro. Pisque as luzes (ligue e desligue) para afastá-lo da janela.'],
+  batedor:['A janela quebrou','O Nabuco bateu até quebrar o vidro. Toque e segure na janela para apontar a lanterna para ela, ou pisque as luzes, para afastá-lo.'],
   apagao:['A energia acabou','Use portas, luzes e câmeras só quando precisar. Cada coisa ligada gasta mais.']
 };
 const GRAFO={
@@ -662,8 +662,9 @@ function atualizaJogo(dt){
   }
   const B=G.batedor;B.cool=Math.max(0,B.cool-dt);
   if(N.bat>0){
-    if(!B.ativo){B.t-=dt;if(B.t<=0){if(Math.random()*20<N.bat+extra){B.ativo=true;B.rach=0.25;B.fase=0;B.ultimo=-1;if(!B.avisado){B.avisado=true;avisar('Batidas na janela! Pisque as luzes para afastar!',6)}}else B.t=8+Math.random()*6}}
+    if(!B.ativo){B.t-=dt;if(B.t<=0){if(Math.random()*20<N.bat+extra){B.ativo=true;B.rach=0.25;B.fase=0;B.ultimo=-1;if(!B.avisado){B.avisado=true;avisar('Batidas na janela! Segure a lanterna apontada para ela ou pisque as luzes!',6)}}else B.t=8+Math.random()*6}}
     else{
+      if(G.lanterna&&!G.camAberta)B.rach=Math.max(0,B.rach-0.5*dt);
       B.rach+=dt/N.quebra;B.fase+=dt;
       const n=Math.floor(B.fase*0.9);if(n!==B.ultimo){B.ultimo=n;Som.vidro(0);if(B.rach>0.45)Som.estalo()}
       if(B.rach<=0){B.ativo=false;B.t=12+Math.random()*10}
@@ -714,7 +715,7 @@ function mostra(nome){
     <dt>Energia</dt><dd>Portas, luzes, câmeras e lanterna gastam energia. Se zerar, tudo se apaga.</dd>
     <dt>Fura Caxumba</dt><dd>Vem pela esquerda. Acenda a luz e feche a porta se ela estiver ali.</dd>
     <dt>Xupista</dt><dd>Vem pela direita. Mesma regra, na porta da direita.</dd>
-    <dt>Fofo</dt><dd>Vigie a câmera 1 com frequência. Ele também aparece de relance em outras câmeras. Se entrar na sala, segure a lanterna.</dd><dt>ZeMiau</dt><dd>Desce do teto da sala (noite 2 em diante). Se ficar 5 segundos, você paralisa e perde. Segure a lanterna nele.</dd><dt>Nabuco</dt><dd>Bate na janela (noite 3 em diante) até quebrar. Pisque as luzes, ligando e desligando, para afastá-lo.</dd>
+    <dt>Fofo</dt><dd>Vigie a câmera 1 com frequência. Ele também aparece de relance em outras câmeras. Se entrar na sala, segure a lanterna.</dd><dt>ZeMiau</dt><dd>Desce do teto da sala (noite 2 em diante). Se ficar 5 segundos, você paralisa e perde. Segure a lanterna nele.</dd><dt>Nabuco</dt><dd>Bate na janela (noite 3 em diante) até quebrar. Toque e segure na janela para apontar a lanterna, ou pisque as luzes, para afastá-lo.</dd>
     <dt>Controles</dt><dd>Toque nos botões vermelho (porta) e amarelo (luz) ao lado de cada porta. A barra transparente embaixo abre as câmeras; nelas, toque na planta para trocar. Com algo na sala, segure a tela para usar a lanterna. Teclado: A e D portas, Q e E luzes, Espaço câmeras, 1 a 7 trocam câmera, F lanterna, P pausa.</dd>
   </dl><div class="acoes">${bt('menu','Voltar',true)}</div>`;
   if(nome==='intro'){const b=BILHETES[G.noite-1];h=`<h2>Noite ${G.noite}</h2><div class="bilhete"><p>${b[0]}</p><p style="text-align:left">${b[1]}</p><p>Zé, o guarda anterior</p></div><div class="acoes">${bt('turno','Começar o turno',true)}${bt('menu','Menu')}</div>`}
@@ -768,7 +769,7 @@ cv.addEventListener('pointerdown',e=>{
   if(G.camAberta){for(const id of ORDEM){const q=retMapa(id);if(p.x>=q.x&&p.x<=q.x+q.w&&p.y>=q.y&&p.y<=q.y+q.h){mudaCam(id);atualizaBotoes();return}}return}
   const x=p.x+G.pan;
   for(const l of['E','D']){const I=INTERRUPTORES[l];if(x>=I.x-12&&x<=I.x+88&&p.y>=I.y&&p.y<=I.y+176){p.y<I.y+88?alternaPorta(l):alternaLuz(l);atualizaBotoes();return}}
-  if(G.fofo.naSala||G.pendurado.estado==='sala'){lanterna(true);try{cv.setPointerCapture(e.pointerId)}catch(_){}return}
+  if(G.fofo.naSala||G.pendurado.estado==='sala'||(x>=620&&x<=980&&p.y>=100&&p.y<=360)){lanterna(true);try{cv.setPointerCapture(e.pointerId)}catch(_){}return}
   if(p.x>=505-G.pan&&x<=675&&p.y>=462&&p.y<=590){abreCam();atualizaBotoes();return}
   arrasto={x:p.x,pan:G.pan};try{cv.setPointerCapture(e.pointerId)}catch(_){}
 });

@@ -943,7 +943,7 @@ function atualizaJogo(dt){
     }
   }
   const V=G.visagem;if(V.dur>0)V.dur-=dt;else{V.t-=dt;if(V.t<=0){V.cam=sorteia(['sala','cozinha','corredorO','corredorL','sotao','porao']);V.dur=3+Math.random()*3;V.t=Math.max(8,22-G.noite*2.5)+Math.random()*10;if(G.camAberta&&G.cam===V.cam)G.estatica=0.8}}
-  G.calor=clamp(G.calor+(0.6+0.15*G.noite-(G.vent.ar?3.2:0))*dt,0,100);
+  G.calor=clamp(G.calor+(0.6+0.15*G.noite-(G.vent.ar?7:0))*dt,0,100);
   const quente=G.calor>70;
   if(quente&&!G.avQuente){G.avQuente=true;avisar('Está quente demais! Vire para trás e ligue o AR da ventilação!',7)}
   if(G.calor<45)G.avQuente=false;

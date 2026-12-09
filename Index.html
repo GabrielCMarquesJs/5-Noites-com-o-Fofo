@@ -526,6 +526,20 @@ fundos.duto=function(c){
   for(let i=0;i<16;i++){const x=r()*W,y=r()*H;elipse(c,x,y,3,3,'#16161599')}
   texto(c,'ARRANHADOS',640,670,30,'#6d1214aa','center','Special Elite');
 };
+fundos.jardim=function(c){
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04070d');g.addColorStop(.5,'#0d1819');g.addColorStop(1,'#070a07');ret(c,0,0,W,H,g);
+  const r=semente(515);for(let i=0;i<110;i++)elipse(c,r()*W,r()*280,r()*1.3,r()*1.3,'#cfd8d6aa');
+  c.save();c.shadowColor='#cfe0d4';c.shadowBlur=50;elipse(c,220,100,46,46,'#d5ddcb');c.restore();
+  ret(c,780,170,380,300,'#0d0906');poli(c,[[760,180],[970,50],[1180,180]],'#09060a');ret(c,800,260,60,70,'#1a1306');ret(c,1060,260,60,70,'#000');
+  elipse(c,830,295,70,40,'rgba(255,190,90,.06)');
+  poli(c,[[0,520],[W,500],[W,H],[0,H]],'#080d08');
+  for(let x=0;x<W;x+=40){const y=520+Math.sin(x*0.03)*5;ret(c,x,y-70,10,150,'#1c130b');poli(c,[[x,y-70],[x+5,y-88],[x+10,y-70]],'#1c130b')}
+  ret(c,0,500,W,10,'#1c130b');ret(c,0,540,W,8,'#1c130b');
+  for(let i=0;i<300;i++){const x=r()*W,y=560+r()*160;linha(c,[[x,y],[x+r()*10-5,y-14-r()*24]],'#102210',2)}
+  [[300,640],[470,660],[610,630]].forEach(([x,y])=>{poli(c,[[x-30,y],[x-30,y-70],[x,y-92],[x+30,y-70],[x+30,y]],'#2c2c28');ret(c,x-2,y-60,4,34,'#161614');ret(c,x-14,y-46,28,4,'#161614')});
+  linha(c,[[1180,720],[1160,420],[1190,290]],'#030302',34);linha(c,[[1165,420],[1070,330],[1030,270]],'#030302',16);linha(c,[[1170,380],[1250,310]],'#030302',14);
+  texto(c,'JARDIM DO FOFO',640,70,26,'#6d6a5aaa','center');
+};
 fundos.banheiro=function(c){
   const r=semente(808);
   ret(c,0,0,W,H,'#232a27');
@@ -566,18 +580,16 @@ function corredor(c,cor,seed){
   manchas(c,26,seed+1,'0,0,0',0,0,W,H);teia(c,480,160,90,1,1);teia(c,800,160,70,-1,1);
 }
 const SALAS={
-  quarto:{num:1,nome:'Quarto do Fofo',curto:'Quarto',mapa:[2,0]},
-  sala:{num:2,nome:'Sala de Estar',curto:'Sala',mapa:[84,44],fura:[470,610,0.95],xupista:[870,620,0.95]},
-  cozinha:{num:3,nome:'Cozinha',curto:'Cozinha',mapa:[166,44],fura:[520,600,0.9],xupista:[840,640,1.02]},
-  corredorO:{num:4,nome:'Corredor Oeste',curto:'Corr. O',mapa:[84,88],fura:[640,640,1.08]},
-  sotao:{num:5,nome:'Sótão',curto:'Sótão',mapa:[84,0],fura:[630,590,0.85]},
-  porao:{num:6,nome:'Porão',curto:'Porão',mapa:[248,0],xupista:[600,610,0.9]},
-  corredorL:{num:7,nome:'Corredor Leste',curto:'Corr. L',mapa:[248,88],xupista:[640,650,1.05]},
-  banheiro:{num:8,nome:'Banheiro',curto:'Banheiro',mapa:[2,44]},
-  escada:{num:9,nome:'Escada',curto:'Escada',mapa:[166,0],fura:[640,610,1.0]},
-  lavanderia:{num:10,nome:'Lavanderia',curto:'Lavand.',mapa:[248,44],xupista:[620,620,0.95]},
-  quintal:{num:11,nome:'Lado de Fora',curto:'Fora',mapa:[330,0]},
-  duto:{num:12,nome:'Ventilação',curto:'Duto',mapa:[330,44],fura:[640,640,0.55],xupista:[640,650,0.7]}
+  quarto:{num:1,nome:'Quarto do Fofo',curto:'Quarto',mapa:[4,100]},
+  sala:{num:2,nome:'Sala de Estar',curto:'Sala',mapa:[160,100],fura:[470,610,0.95],xupista:[870,620,0.95]},
+  cozinha:{num:3,nome:'Cozinha',curto:'Cozinha',mapa:[320,100],fura:[520,600,0.9],xupista:[840,640,1.02]},
+  corredorO:{num:4,nome:'Corredor Oeste',curto:'Corr. O',mapa:[4,172],fura:[640,640,1.08]},
+  sotao:{num:5,nome:'Sótão',curto:'Sótão',mapa:[70,30],fura:[630,590,0.85]},
+  porao:{num:6,nome:'Porão',curto:'Porão',mapa:[160,320],xupista:[600,610,0.9]},
+  corredorL:{num:7,nome:'Corredor Leste',curto:'Corr. L',mapa:[320,172],xupista:[640,650,1.05]},
+  banheiro:{num:8,nome:'Banheiro',curto:'Banheiro',mapa:[4,252]},
+  jardim:{num:10,nome:'Jardim do Fofo',curto:'Jardim',mapa:[250,30]},
+  duto:{num:11,nome:'Ventilação',curto:'Duto',mapa:[160,252],fura:[640,640,0.55],xupista:[640,650,0.7]}
 };
 const ORDEM=Object.keys(SALAS).sort((a,b)=>SALAS[a].num-SALAS[b].num);
 const cenas={};
@@ -663,7 +675,7 @@ function desenhaSalaGuarda(){
       c.restore();
     }
     const nj=Math.floor(G.janela*RACH.length);
-    if(nj>0){c.save();c.beginPath();c.rect(660,130,280,200);c.clip();for(let i=0;i<nj;i++)linha(c,RACH[i],'rgba(230,245,245,.85)',1.8);c.restore()}
+    if(nj>0){c.save();c.beginPath();c.rect(660,130,280,200);c.clip();for(let i=0;i<nj;i++)linha(c,RACH[i],'rgba(230,245,245,.85)',1.8);if(G.quebrada){poli(c,[[660,130],[740,130],[690,200]],'#04060a');poli(c,[[940,330],[860,330],[920,260]],'#04060a');poli(c,[[940,130],[900,130],[940,185]],'#04060a');poli(c,[[660,330],[705,330],[660,280]],'#04060a')}c.restore()}
   }
   // ponteiros e pêndulo
   const h=(G.t/SEG_HORA)%12,ang=h/12*TAU-Math.PI/2,am=(h%1)*TAU-Math.PI/2;
@@ -685,18 +697,14 @@ function desenhaSalaGuarda(){
   ret(c,505,462,170,118,'#4a4435');ret(c,520,476,140,86,'#0b1c12');for(let y=480;y<560;y+=8)ret(c,520,y,140,2,'rgba(150,230,170,.13)');texto(c,'REC ●',590,518,28,Math.sin(t*3)>0?'#9fe0ad':'#41624a','center');ret(c,560,580,60,14,'#2d2a21');
   ret(c,952,520,34,52,'#8a713a');elipse(c,969,500,22,34,'rgba(255,190,90,.22)');const tr=Math.sin(t*11)*2+Math.sin(t*17);olho(c,969+tr*0.4,504,7+tr*0.5,'#ffc45c');ret(c,946,570,46,9,'#6a542a');
   poli(c,[[720,578],[800,566],[825,598],[742,612]],'#cdbf98');linha(c,[[740,585],[795,577]],'#4a3a28',2);linha(c,[[745,594],[804,585]],'#4a3a28',2);
+  {const rx=1030,ry=530;ret(c,rx,ry,86,50,'#3b2a1c');ret(c,rx+4,ry+4,78,42,'#241810');
+    for(let i=0;i<5;i++)ret(c,rx+8,ry+10+i*6,34,3,'#0c0705');
+    ret(c,rx+48,ry+8,28,12,'#4a3a1c');elipse(c,rx+55,ry+34,6,6,'#6a5a3a');elipse(c,rx+73,ry+34,6,6,'#6a5a3a');
+    linha(c,[[rx+80,ry],[rx+104,ry-44]],'#8a8d90',2)}
+  {const px=428,py=556;poli(c,[[px,py+34],[px+64,py+34],[px+58,py+14],[px+8,py+14]],'#17110d');ret(c,px+4,py+28,56,8,'#0c0806');
+    ret(c,px+6,py+2,52,14,'#231a14');elipse(c,px+32,py+24,12,8,'#2a1f18');for(let i=0;i<3;i++)for(let j=0;j<3;j++)elipse(c,px+25+i*7,py+19+j*3.2,1.6,1.2,'#6a5a3a');
+    c.strokeStyle='#17110d';c.lineWidth=3;c.beginPath();c.moveTo(px+8,py+8);c.quadraticCurveTo(px-14,py+24,px-6,py+36);c.stroke()}
   ret(c,860,548,34,38,'#6d6a60');c.strokeStyle='#6d6a60';c.lineWidth=6;c.beginPath();c.arc(896,566,12,-1.3,1.3);c.stroke();
-  {const R=G.radio,rx=1040,ry=520;
-    ret(c,rx,ry,96,60,'#3b2a1c');ret(c,rx+4,ry+4,88,52,'#241810');
-    for(let i=0;i<6;i++)ret(c,rx+8,ry+10+i*6,40,3,'#0c0705');
-    ret(c,rx+54,ry+10,34,14,R.on?'#d9a63c':'#4a3a1c');
-    if(R.on){c.save();c.shadowColor='#ffb347';c.shadowBlur=18;ret(c,rx+54,ry+10,34,14,'#ffd27a');c.restore()}
-    elipse(c,rx+62,ry+42,7,7,'#6a5a3a');elipse(c,rx+82,ry+42,7,7,'#6a5a3a');
-    linha(c,[[rx+90,ry],[rx+110,ry-40]],'#8a8d90',2);
-    const fo=G.fofo,q=clamp(fo.raiva/100,0,1);ret(c,rx+104,ry,8,60,'#0c0705');ret(c,rx+104,ry+60*(1-q),8,60*q,q<0.5?'#6fd17a':q<0.8?'#e8c53e':'#e2474b');
-    texto(c,'FOFO',rx+108,ry-8,16,'#e6dcc3','center');
-    if(R.on)for(let i=0;i<3;i++){const k=(t*0.6+i/3)%1;c.globalAlpha=1-k;texto(c,'♪',rx+30+i*18,ry-12-k*50,26,'#ffd98a','center');c.globalAlpha=1}
-  }
   c.restore();
   // iluminação
   if(G.apagao){const a=G.apagao;ret(c,0,0,W,H,'rgba(0,1,4,.94)');
@@ -713,8 +721,8 @@ function desenhaSalaGuarda(){
 const chuviscos=[0,1,2,3].map(()=>{const t=novaTela(320,180),c=t.getContext('2d'),img=c.createImageData(320,180);for(let i=0;i<img.data.length;i+=4){const v=Math.random()*255;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255}c.putImageData(img,0,0);return t});
 function chuvisco(a){ctx.save();ctx.globalAlpha=a;ctx.imageSmoothingEnabled=false;ctx.drawImage(chuviscos[Math.random()*4|0],0,0,W,H);ctx.restore()}
 const filtroTela=novaTela(W,H);{const c=filtroTela.getContext('2d');for(let y=0;y<H;y+=4)ret(c,0,y,W,1.5,'rgba(0,0,0,.28)');const g=c.createRadialGradient(640,360,220,640,360,780);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.88)');ret(c,0,0,W,H,g)}
-const MAPA={x:846,y:462,w:414,h:206};
-function retMapa(id){const m=SALAS[id].mapa;return{x:MAPA.x+m[0],y:MAPA.y+28+m[1],w:78,h:36}}
+const MAPA={x:846,y:318,w:414,h:372};
+function retMapa(id){const m=SALAS[id].mapa;return{x:MAPA.x+m[0],y:MAPA.y+m[1],w:90,h:42}}
 function desenhaCamera(){
   const c=ctx,id=G.cam,t=G.relogio,desl=Math.sin(t*0.28)*38;
   c.save();c.translate(640+desl,360);c.scale(1.09,1.09);c.translate(-640,-360);
@@ -734,12 +742,10 @@ function desenhaCamera(){
     Object.values(G.bichos).forEach(b=>{if(b.onde==='vent')criatura(c,b.id,640,725,b.id==='fura'?0.95:1.05,t,{boca:0.4})});
     if(G.vent.fechada){ret(c,500,296,280,172,'#52524e');for(let x=520;x<780;x+=60)elipse(c,x,312,4,4,'#2a2a28');texto(c,'FECHADO',640,382,40,'#b9b9b0','center')}
   }
-  if(id==='quintal'){
-    const Bq=G.batedor,Cq=G.chico,FJ=G.furaJ;
-    if(Bq.ativo||Bq.pre||Bq.avD>0){const gp=(Bq.fase*0.9)%1;criatura(c,'batedor',640,650,0.9,t,{golpe:Bq.ativo&&gp<0.3?Math.sin(gp/0.3*Math.PI):0})}
-    else if(Cq.estado==='janela'){const pulo=Cq.janT>=Cq.encara?Math.sin(clamp(Cq.jt/1.1,0,1)*Math.PI)*95:0;criatura(c,'chico',640,690-pulo,0.9,t,{})}
-    else if(FJ.dur>0)criatura(c,'fura',640,655,0.9,t,{boca:0.4});
-  }
+  if(id==='jardim'){const Bj=G.batedor;if(!Bj.ativo&&(Bj.jD>0||Bj.pre||Bj.avD>0)){const gp=(t*0.9)%1;criatura(c,'batedor',520+Math.sin(t*0.5)*30,660,0.8,t,{golpe:gp<0.3?Math.sin(gp/0.3*Math.PI):0})}
+    if(Bj.ativo){const gp=(Bj.fase*0.9)%1;criatura(c,'batedor',900,660,0.85,t,{golpe:gp<0.3?Math.sin(gp/0.3*Math.PI):0})}
+    else if(G.chico.estado==='janela'){const Cq=G.chico,pulo=Cq.janT>=Cq.encara?Math.sin(clamp(Cq.jt/1.1,0,1)*Math.PI)*95:0;criatura(c,'chico',900,690-pulo,0.85,t,{})}
+    else if(G.furaJ.dur>0)criatura(c,'fura',900,650,0.8,t,{boca:0.3})}
   if(id==='banheiro')portaBanheiro(c,t);
   if(id==='corredorO'&&G.chico.estado==='corre'){const pr=clamp(G.chico.runT/G.chico.runDur,0,1);criatura(c,'chico',640+Math.sin(t*14)*6,455+pr*270,0.3+pr*0.95,t*3,{})}
   if(G.visagem.dur>0&&G.visagem.cam===id)criatura(c,'fofo',760+Math.sin(t*0.9)*8,650,0.95,t,{boca:0.3,alfa:0.5+Math.sin(t*11)*0.12});
@@ -754,15 +760,51 @@ function desenhaCamera(){
   c.strokeStyle='#cfe8d8aa';c.lineWidth=3;c.strokeRect(18,18,W-36,H-36);
   texto(c,`CAM ${SALAS[id].num}  ${SALAS[id].nome.toUpperCase()}`,44,596,46,'#e4f5e8');
   if(Math.sin(t*4)>0)elipse(c,52,546,10,10,'#e2282d');texto(c,'AO VIVO',72,547,30,'#e4f5e8');
+  if(id==='quarto'&&!G.fofo.saiu&&!G.fofo.naSala){
+    const q=clamp(1-G.fofo.raiva/100,0,1),B=BTNM,on=G.radio.on;
+    c.save();ret(c,B.x,B.y,B.w,B.h,on?'rgba(255,210,120,.28)':'rgba(255,255,255,.10)');c.strokeStyle=on?'#ffd27a':'rgba(255,255,255,.6)';c.lineWidth=2.5;c.strokeRect(B.x,B.y,B.w,B.h);
+    texto(c,on?'♪ TOCANDO...':'SEGURE: MÚSICA',B.x+B.w/2,B.y+19,19,'#fff','center');
+    ret(c,B.x+10,B.y+28,B.w-20,9,'rgba(0,0,0,.6)');ret(c,B.x+10,B.y+28,(B.w-20)*q,9,q>0.5?'#6fd17a':q>0.2?'#e8c53e':'#e2474b');
+    c.restore();
+  }
   if(id==='quarto'&&(G.fofo.saiu||G.fofo.naSala))texto(c,'A CADEIRA ESTÁ VAZIA',640,120,40,'#ff6a6a','center');
   // mapa
-  ret(c,MAPA.x,MAPA.y,MAPA.w,MAPA.h,'rgba(3,10,6,.78)');texto(c,'PLANTA DA CASA',MAPA.x+MAPA.w-10,MAPA.y+14,20,'#8fbf9d','right');
-  const centro=k=>{const q=retMapa(k);return[q.x+q.w/2,q.y+q.h/2]};
-  [['sotao','escada'],['escada','sala'],['sala','cozinha'],['cozinha','lavanderia'],['lavanderia','porao'],['sala','corredorO'],['cozinha','corredorL'],['quarto','sala'],['banheiro','corredorO'],['quintal','duto']].forEach(([a,b])=>linha(c,[centro(a),centro(b)],'#4c775a',3));
-  const vx=MAPA.x+166,vy=MAPA.y+28+134;
-  linha(c,[centro('corredorO'),[vx+10,vy+10]],'#4c775a',3);linha(c,[centro('corredorL'),[vx+68,vy+10]],'#4c775a',3);linha(c,[centro('duto'),[vx+72,vy+6]],'#4c775a',2);
-  ret(c,vx,vy,78,26,'#7a1517');texto(c,'VOCÊ',vx+39,vy+14,20,'#fff','center');
-  ORDEM.forEach(k=>{const q=retMapa(k),on=k===id;ret(c,q.x,q.y,q.w,q.h,on?'#bfe8c8':'#102217');c.strokeStyle='#6fa580';c.lineWidth=2;c.strokeRect(q.x,q.y,q.w,q.h);texto(c,`CAM ${SALAS[k].num}`,q.x+q.w/2,q.y+11,17,on?'#06100a':'#bfe8c8','center');texto(c,SALAS[k].curto,q.x+q.w/2,q.y+27,16,on?'#06100a':'#8fbf9d','center')});
+  {
+    c.save();c.shadowColor='#000';c.shadowBlur=5;
+    const R=k=>retMapa(k),ctr=k=>{const q=R(k);return[q.x+q.w/2,q.y+q.h/2]};
+    const VX=MAPA.x+160,VY=MAPA.y+172,VW=90,VH=52;
+    const cor='rgba(255,255,255,.8)';
+    const seta=(x1,y1,x2,y2,pont)=>{c.save();c.strokeStyle=cor;c.fillStyle=cor;c.lineWidth=2.5;if(pont)c.setLineDash([3,5]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([]);
+      if(pont===2){c.restore();return}const an=Math.atan2(y2-y1,x2-x1);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-9*Math.cos(an-0.45),y2-9*Math.sin(an-0.45));c.lineTo(x2-9*Math.cos(an+0.45),y2-9*Math.sin(an+0.45));c.closePath();c.fill();c.restore()};
+    const q=k=>R(k);
+    // pontilhados
+    seta(q('sotao').x+90,q('sotao').y+21,q('jardim').x,q('jardim').y+21,2);c.save();c.setLineDash([3,5]);c.strokeStyle=cor;c.lineWidth=2.5;
+    c.beginPath();c.moveTo(q('sotao').x+90,q('sotao').y+21);c.lineTo(q('jardim').x,q('jardim').y+21);c.moveTo(q('sotao').x+20,q('sotao').y+21);c.lineTo(q('sotao').x+20,q('quarto').y-0);c.moveTo(q('jardim').x+70,q('jardim').y+21);c.lineTo(q('jardim').x+70,q('cozinha').y);c.stroke();c.restore();
+    // setas
+    seta(q('quarto').x+90,q('quarto').y+21,q('sala').x,q('sala').y+21);
+    seta(q('sala').x+90,q('sala').y+21,q('cozinha').x,q('cozinha').y+21);
+    seta(q('quarto').x+45,q('quarto').y+42,q('corredorO').x+45,q('corredorO').y);
+    seta(q('cozinha').x+45,q('cozinha').y+42,q('corredorL').x+45,q('corredorL').y);
+    seta(q('sala').x+45,q('sala').y+42,VX+45,VY);
+    seta(q('corredorO').x+90,q('corredorO').y+21,VX-14,VY+VH/2);
+    seta(q('corredorL').x,q('corredorL').y+21,VX+VW+14,VY+VH/2);
+    seta(q('banheiro').x+45,q('banheiro').y,q('corredorO').x+45,q('corredorO').y+42);
+    seta(q('duto').x+45,q('duto').y,VX+45,VY+VH);
+    seta(q('porao').x+45,q('porao').y,q('duto').x+45,q('duto').y+42,1);
+    seta(q('porao').x+90,q('porao').y+21,q('porao').x+120,q('porao').y+21,2);
+    // duto do ar
+    c.save();c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=2;c.strokeRect(q('banheiro').x+90,q('duto').y+14,q('duto').x-q('banheiro').x-90,14);c.restore();
+    texto(c,'AR/VENT.',q('banheiro').x+90+(q('duto').x-q('banheiro').x-90)/2,q('duto').y+40,13,'#fff','center');
+    // portas
+    [['E',VX-14,'OESTE'],['D',VX+VW+14,'LESTE']].forEach(([l,px,nm])=>{const fe=G.portas[l].fechada;ret(c,px-4,VY+6,8,VH-12,fe?'#e2282d':'rgba(255,255,255,.85)');texto(c,'PORTA',px,VY+VH+10,11,'#fff','center');texto(c,nm,px,VY+VH+22,11,'#fff','center')});
+    // VOCÊ
+    c.strokeStyle='#fff';c.lineWidth=3;c.strokeRect(VX,VY,VW,VH);
+    texto(c,'VOCÊ',VX+VW/2,VY+17,24,'#fff','center');texto(c,'(SALA PRINCIPAL)',VX+VW/2,VY+38,12,'#fff','center',undefined,VW-8);
+    // câmeras
+    ORDEM.forEach(k=>{const r=R(k),on=k===id;if(on)ret(c,r.x,r.y,r.w,r.h,'rgba(255,255,255,.28)');c.strokeStyle='#fff';c.lineWidth=3;c.strokeRect(r.x,r.y,r.w,r.h);
+      texto(c,`CAM ${SALAS[k].num}`,r.x+r.w/2,r.y+14,22,on?'#a6ffb6':'#fff','center');texto(c,SALAS[k].nome.toUpperCase().replace('SALA DE ESTAR','SALA DE ESTAR'),r.x+r.w/2,r.y+31,12,on?'#a6ffb6':'#fff','center',undefined,r.w-6)});
+  }
+    c.restore();
 }
 
 /* ========== regras ========== */
@@ -775,8 +817,8 @@ const NOITES=[
   {fura:14,xupista:14,fofo:14,pend:13,bat:12,chico:14,quebra:36,passo:4.0,ataque:5.8,sair:4.2,fofoLim:4,base:0.100}
 ];
 const BILHETES=[
-  ['Se você está lendo isto, pegou o serviço. Esta é a casa do Fofo, um velho esquisito que sumiu aqui dentro e nunca foi achado.','Olhe as câmeras passando o mouse no computador. Acenda as luzes das portas e feche se tiver alguma coisa ali. O Fofo se irrita com o tempo: ligue o rádio e a música faz ele dormir. Se ele chegar na sala, acabou.'],
-  ['O Fofo acordou. Fique de olho no quarto dele, a câmera 1, e mantenha o rádio tocando de vez em quando.','Se algo descer do teto da sala, segure a lanterna nele antes de 5 segundos, ou você não se mexe mais. E o Chico Arranca Rosto mora no banheiro, câmera 8: quando a porta abrir demais, feche a porta da esquerda.'],
+  ['Se você está lendo isto, pegou o serviço. Esta é a casa do Fofo, um velho esquisito que sumiu aqui dentro e nunca foi achado.','Olhe as câmeras passando o mouse no computador. Acenda as luzes das portas e feche se tiver alguma coisa ali. O Fofo se irrita com o tempo: na câmera 1, segure o botão da música e ele dorme. Se ele chegar na sala, acabou.'],
+  ['O Fofo acordou. Fique de olho no quarto dele, a câmera 1, e dê corda na música dele de vez em quando.','Se algo descer do teto da sala, segure a lanterna nele antes de 5 segundos, ou você não se mexe mais. E o Chico Arranca Rosto mora no banheiro, câmera 8: quando a porta abrir demais, feche a porta da esquerda.'],
   ['Elas aprenderam o caminho. Ouvi o Fura Caxumba, agora armado, arrastando a roupa pelo corredor oeste a noite inteira.','O Xupista vem pela porta da direita, e às vezes pela ventilação atrás de você: vire pela barra do topo, acenda a luz e feche a grade se ele estiver lá. Tem alguém batendo na janela: pisque a luz 5 vezes.'],
   ['Não deixe as portas fechadas à toa. A casa bebe a energia.','O Chico também fica na janela te encarando antes de pular: pisque a luz duas vezes. Olhe a câmera de fora.'],
   ['Última noite. Os cinco querem você.','Se o dia nascer e você ainda estiver aí, vá embora e nunca mais volte nesta casa.']
@@ -784,21 +826,24 @@ const BILHETES=[
 const MORTES={
   fura:['O Fura Caxumba pegou você','Ele vem pelo corredor oeste. Acenda a luz esquerda e feche a porta quando ele aparecer.'],
   xupista:['O Xupista pegou você','Ele vem pelo corredor leste. Acenda a luz direita e feche a porta quando ele aparecer.'],
-  fofo:['O Fofo pegou você','Ele entrou na sala e não tem volta. Toque o rádio e olhe a câmera 1 para ele não sair do quarto.'],
+  fofo:['O Fofo pegou você','Ele entrou na sala e não tem volta. Na câmera 1, segure TOCAR MÚSICA para ele não sair do quarto.'],
   pendurado:['Você ficou paralisado','O ZeMiau ficou mais de 5 segundos na sala. Segure a lanterna em cima dele assim que ele aparecer.'],
-  batedor:['A janela quebrou','O Nabuco bateu até quebrar o vidro. Pisque a luz 5 vezes para ele sair. O vidro não se conserta, então não deixe ele bater à toa.'],
+  batedor:['O Nabuco entrou','O vidro estava quebrado e ele voltou. Pisque a luz 5 vezes quando ele aparecer na janela.'],
+  batedor_entrou:['O Nabuco entrou pela janela quebrada','Depois que o vidro quebra, quem aparecer lá fora entra. Pisque a luz 5 vezes para o Nabuco sair.'],
+  fura_janela:['O Fura Caxumba entrou pela janela','Com o vidro quebrado, ele entra se ficar te encarando. Pisque a luz 3 vezes para ele sair.'],
+  chico_janela:['O Chico Arranca Rosto entrou pela janela','Pisque a luz 2 vezes quando ele aparecer na janela. Não deixe o vidro quebrar.'],
   chico:['O Chico Arranca Rosto pegou você','Vigie a câmera 8 (banheiro). Quando ele sair correndo, feche a porta da esquerda. Na janela, pisque a luz 2 vezes.'],
-  vent_xupista:['O Xupista saiu da ventilação','Ele rasteja pelo duto (câmera 12) e faz barulho. Vire para trás e feche a ventilação.'],
+  vent_xupista:['O Xupista saiu da ventilação','Ele rasteja pelo duto (câmera 11) e faz barulho. Vire para trás e feche a ventilação.'],
   vent_fura:['O Fura Caxumba saiu da ventilação','Ele raramente usa o duto, mas usa. Vire para trás pela barra do topo e feche a ventilação quando ouvir o barulho.'],
-  apagao:['A energia acabou','Use portas, luzes, câmeras e o rádio só quando precisar. Cada coisa ligada gasta mais.']
+  apagao:['A energia acabou','Use portas, luzes, câmeras e a música só quando precisar. Cada coisa ligada gasta mais.']
 };
 const GRAFO={
-  fura:{sotao:['escada'],escada:['sala'],sala:['cozinha','corredorO','corredorO','cozinha','corredorO','corredorO','corredorO','duto'],cozinha:['sala','corredorO'],corredorO:['porta','porta','sala'],duto:['vent']},
-  xupista:{porao:['lavanderia'],lavanderia:['cozinha','porao'],cozinha:['corredorL','corredorL','sala','lavanderia','duto','duto'],sala:['cozinha','corredorL'],corredorL:['porta','porta','cozinha'],duto:['vent']}
+  fura:{sotao:['sala'],sala:['cozinha','corredorO','corredorO','cozinha','corredorO','corredorO','corredorO','duto'],cozinha:['sala','corredorO'],corredorO:['porta','porta','sala'],duto:['vent']},
+  xupista:{porao:['cozinha'],cozinha:['corredorL','corredorL','sala','porao','duto','duto'],sala:['cozinha','corredorL'],corredorL:['porta','porta','cozinha'],duto:['vent']}
 };
 const G={tela:'menu',noite:1,t:0,relogio:0,pausado:false,energia:100,pan:160,panAlvo:160,
   portas:{E:{fechada:false,p:0},D:{fechada:false,p:0}},luzes:{E:false,D:false},camAberta:false,camT:0,cam:'sala',estatica:0,lanterna:false,
-  bichos:{},fofo:{},visagem:{dur:0},pendurado:{estado:'off'},atras:false,vent:{fechada:false,p:0,luz:false},radio:{on:false,t:0},furaJ:{t:20,dur:0},batedor:{ativo:false,cool:0},chico:{estado:'banheiro',fase:0,pisc:0},janela:0,pcool:0,paralisia:0,apagao:null,assassino:null,sustoT:0,aviso:'',avisoT:0};
+  bichos:{},fofo:{},visagem:{dur:0},pendurado:{estado:'off'},atras:false,vent:{fechada:false,p:0,luz:false},radio:{on:false,t:0},calor:0,quebrada:false,furaJ:{t:20,dur:0,pisc:0,ent:false},batedor:{ativo:false,cool:0},chico:{estado:'banheiro',fase:0,pisc:0},janela:0,pcool:0,paralisia:0,apagao:null,assassino:null,sustoT:0,aviso:'',avisoT:0};
 function reinicia(n){
   const N=NOITES[n-1];
   Object.assign(G,{noite:n,t:0,energia:100,pan:160,panAlvo:160,camAberta:false,camT:0,cam:'sala',estatica:0,lanterna:false,apagao:null,assassino:null,pausado:false,aviso:'',avisoT:0});
@@ -806,8 +851,8 @@ function reinicia(n){
   const b=(id,lado,onde)=>({id,lado,onde,inicio:onde,nivel:N[id],mt:N.passo+4+Math.random()*4,ataque:0,bloq:0,bateu:false,visto:false,raspa:0});
   G.bichos={fura:b('fura','E','sotao'),xupista:b('xupista','D','porao')};
   G.fofo={raiva:0,saiu:false,espera:0,naSala:false,salaT:0,luz:0,limite:1.8};
-  G.visagem={t:12+Math.random()*8,cam:null,dur:0};G.paralisia=0;G.pendurado={estado:'off',t:22+Math.random()*10,salaT:0,luz:0,avisado:false};G.batedor={ativo:false,t:20+Math.random()*10,pisc:0,fase:0,ultimo:-1,cool:0,avisado:false,pre:false,preT:0,av:10+Math.random()*10,avD:0};G.atras=false;G.vent={fechada:false,p:0,luz:false};G.radio={on:false,t:0};G.furaJ={t:18+Math.random()*12,dur:0};G.chico={estado:'banheiro',fase:0,t:10+Math.random()*6,runT:0,runDur:5,pisc:0,jt:0,janT:0,encara:8,cool:0};G.janela=0;G.pcool=0;
-  if(n===1)avisar('Passe o mouse no computador para abrir as câmeras. O rádio faz o Fofo dormir. A barra do topo vira para a ventilação.',10);
+  G.visagem={t:12+Math.random()*8,cam:null,dur:0};G.paralisia=0;G.pendurado={estado:'off',t:22+Math.random()*10,salaT:0,luz:0,avisado:false};G.batedor={ativo:false,t:20+Math.random()*10,pisc:0,fase:0,ultimo:-1,cool:0,avisado:false,pre:false,preT:0,av:10+Math.random()*10,avD:0};G.atras=false;G.vent={fechada:false,p:0,luz:false,ar:false};G.calor=0;G.quebrada=false;G.avQuente=false;G.radio={on:false,t:0};G.furaJ={t:18+Math.random()*12,dur:0,pisc:0,ent:false};G.batedor.jT=8+Math.random()*6;G.batedor.jD=0;G.batedor.janT=0;G.batedor.encara=6;G.batedor.quebraT=0;G.chico={estado:'banheiro',fase:0,t:10+Math.random()*6,runT:0,runDur:5,pisc:0,jt:0,janT:0,encara:8,cool:0};G.janela=0;G.pcool=0;
+  if(n===1)avisar('Passe o mouse no computador para abrir as câmeras. Na câmera 1, segure TOCAR MÚSICA para o Fofo dormir. A barra do topo vira para a ventilação.',10);
 }
 function avisar(t,s=4){G.aviso=t;G.avisoT=s}
 const jogando=()=>G.tela==='jogo'&&!G.pausado;
@@ -816,15 +861,18 @@ const livre=()=>jogando()&&!G.apagao&&!(G.paralisia>0);
 function piscar(){
   if(G.pcool>0)return;
   const B=G.batedor,C=G.chico;
-  if(B.ativo){G.pcool=0.25;B.cool=0.25;B.pisc++;if(B.pisc>=5){B.ativo=false;B.pisc=0;B.t=12+Math.random()*10}}
+  if(B.ativo){G.pcool=0.25;B.cool=0.25;B.pisc++;if(B.pisc>=5){B.ativo=false;B.pisc=0;B.quebraT=0;B.t=12+Math.random()*10}}
   else if(C.estado==='janela'){G.pcool=0.25;C.pisc++}
+  else if(G.furaJ.dur>0&&G.furaJ.ent){G.pcool=0.25;G.furaJ.pisc++;if(G.furaJ.pisc>=3){G.furaJ.dur=0;G.furaJ.ent=false}}
 }
 let hoverCam=false,hoverTopo=false,hoverCool=0;
 function dentro(p,r,m){m=m||0;return p.x>=r.x-m&&p.x<=r.x+r.w+m&&p.y>=r.y-m&&p.y<=r.y+r.h+m}
 function alternaAtras(){if(!livre())return;if(G.camAberta)fechaCam();G.atras=!G.atras;G.lanterna=false;if(!G.atras)G.vent.luz=false;Som.troca()}
 function ventFecha(){if(!livre())return;G.vent.fechada=!G.vent.fechada;Som.ventana(G.vent.fechada)}
+function ventAr(){if(!livre())return;G.vent.ar=!G.vent.ar;Som.clique()}
 function ventLuz(){if(!livre())return;G.vent.luz=!G.vent.luz;Som.clique()}
-function radioToggle(){if(!livre())return;G.radio.on=!G.radio.on;G.radio.t=0;Som.clique()}
+const BTNM={x:44,y:448,w:190,h:44};
+function musica(on){if(on&&!(livre()&&G.camAberta&&G.cam==='quarto'&&!G.fofo.saiu&&!G.fofo.naSala))return;if(G.radio.on!==on){G.radio.on=on;G.radio.t=0;if(on)Som.clique()}}
 function hoverAtualiza(p){
   if(!livre())return;
   const monitor={x:505-G.pan,y:462,w:170,h:128};
@@ -866,10 +914,10 @@ function atualizaJogo(dt){
     return;
   }
   if(G.paralisia>0){G.paralisia-=dt;if(G.paralisia<=0)susto('pendurado');return}
-  const uso=(G.portas.E.fechada?0.25:0)+(G.portas.D.fechada?0.25:0)+(G.luzes.E?0.2:0)+(G.luzes.D?0.2:0)+(G.camAberta?0.14:0)+(G.lanterna?0.4:0)+(G.vent.fechada?0.07:0)+(G.vent.luz?0.1:0)+(G.radio.on?0.15:0);
+  const uso=(G.portas.E.fechada?0.25:0)+(G.portas.D.fechada?0.25:0)+(G.luzes.E?0.2:0)+(G.luzes.D?0.2:0)+(G.camAberta?0.14:0)+(G.lanterna?0.4:0)+(G.vent.fechada?0.07:0)+(G.vent.luz?0.1:0)+(G.vent.ar?0.12:0);
   G.energia-=(N.base+uso)*dt;
   if(G.energia<=0){
-    G.energia=0;G.apagao={fase:0,t:0};G.camAberta=false;G.lanterna=false;G.luzes.E=G.luzes.D=false;G.radio.on=false;G.vent.fechada=false;G.vent.luz=false;G.atras=false;
+    G.energia=0;G.apagao={fase:0,t:0};G.camAberta=false;G.lanterna=false;G.luzes.E=G.luzes.D=false;G.radio.on=false;G.vent.fechada=false;G.vent.luz=false;G.vent.ar=false;G.atras=false;
     ['E','D'].forEach(l=>{if(G.portas[l].fechada){G.portas[l].fechada=false;Som.porta(false,l==='E'?-0.7:0.7)}});
     G.fofo.naSala=false;Som.silencio();Som.tom(200,1.8,0.35,{tipo:'sawtooth',f2:25});return;
   }
@@ -894,10 +942,14 @@ function atualizaJogo(dt){
       if(b.mt<=0){b.mt=N.passo*(0.8+Math.random()*0.4);if(Math.random()*20<b.nivel+extra)move(b,sorteia(GRAFO[b.id][b.onde]))}
     }
   }
-  const V=G.visagem;if(V.dur>0)V.dur-=dt;else{V.t-=dt;if(V.t<=0){V.cam=sorteia(['sala','cozinha','corredorO','corredorL','sotao','porao','escada','lavanderia']);V.dur=3+Math.random()*3;V.t=Math.max(8,22-G.noite*2.5)+Math.random()*10;if(G.camAberta&&G.cam===V.cam)G.estatica=0.8}}
-  const P=G.pendurado;
-  if(N.pend>0){
-    if(P.estado==='off'){P.t-=dt;if(P.t<=0){if(Math.random()*20<N.pend+extra){P.estado='espera';P.t=5+Math.random()*3}else P.t=8+Math.random()*5}}
+  const V=G.visagem;if(V.dur>0)V.dur-=dt;else{V.t-=dt;if(V.t<=0){V.cam=sorteia(['sala','cozinha','corredorO','corredorL','sotao','porao']);V.dur=3+Math.random()*3;V.t=Math.max(8,22-G.noite*2.5)+Math.random()*10;if(G.camAberta&&G.cam===V.cam)G.estatica=0.8}}
+  G.calor=clamp(G.calor+(0.6+0.15*G.noite-(G.vent.ar?3.2:0))*dt,0,100);
+  const quente=G.calor>70;
+  if(quente&&!G.avQuente){G.avQuente=true;avisar('Está quente demais! Vire para trás e ligue o AR da ventilação!',7)}
+  if(G.calor<45)G.avQuente=false;
+  const P=G.pendurado,pn=quente?N.pend+6:N.pend;
+  if(pn>0){
+    if(P.estado==='off'){P.t-=dt*(quente?3:1);if(P.t<=0){if(Math.random()*20<pn+extra){P.estado='espera';P.t=5+Math.random()*3}else P.t=8+Math.random()*5}}
     else if(P.estado==='espera'){P.t-=dt;if(P.t<=0){P.estado='sala';P.salaT=0;P.luz=0;Som.ranger(0);if(!P.avisado){P.avisado=true;avisar('Algo desceu do teto! Segure a lanterna em cima dele!',6)}}}
     else if(P.estado==='sala'){
       P.salaT+=dt;
@@ -909,18 +961,21 @@ function atualizaJogo(dt){
   G.pcool=Math.max(0,G.pcool-dt);
   const B=G.batedor;B.cool=Math.max(0,B.cool-dt);
   const FJ=G.furaJ;
+  if(B.jD>0)B.jD-=dt;else if(!B.ativo){B.jT-=dt;if(B.jT<=0){B.jD=4+Math.random()*4;B.jT=6+Math.random()*7}}
   if(G.noite>=2){if(B.avD>0)B.avD-=dt;else if(!B.ativo&&!B.pre){B.av-=dt;if(B.av<=0){B.avD=4+Math.random()*3;B.av=14+Math.random()*12}}}
   if(N.bat>0){
     if(!B.ativo){
-      if(B.pre){B.preT-=dt;if(B.preT<=0){B.pre=false;B.ativo=true;B.pisc=0;B.fase=0;B.ultimo=-1;if(!B.avisado){B.avisado=true;avisar('Batidas na janela! Pisque a luz 5 vezes (toque na janela ou use as luzes)!',6)}}}
+      if(B.pre){B.preT-=dt;if(B.preT<=0){B.pre=false;B.ativo=true;B.pisc=0;B.fase=0;B.ultimo=-1;B.janT=0;B.encara=5+Math.random()*3;B.quebraT=0;if(!B.avisado){B.avisado=true;avisar('Batidas na janela! Pisque a luz 5 vezes (toque na janela ou use as luzes)!',6)}}}
       else{B.t-=dt;if(B.t<=0){if(G.chico.estado!=='janela'&&FJ.dur<=0&&Math.random()*20<N.bat+extra){B.pre=true;B.preT=6+Math.random()*4}else B.t=8+Math.random()*6}}
     }else{
-      G.janela+=dt/N.quebra;B.fase+=dt;
+      B.fase+=dt;
       const n=Math.floor(B.fase*0.9);if(n!==B.ultimo){B.ultimo=n;Som.vidro(0);if(G.janela>0.45)Som.estalo()}
-      if(G.janela>=1){susto('batedor');return}
+      if(!G.quebrada){G.janela+=dt/N.quebra;if(G.janela>=1){G.janela=1;G.quebrada=true;B.quebraT=2.5;Som.vidro(0);Som.estalo();Som.tom(90,0.8,0.4,{tipo:'sawtooth',f2:40});avisar('A janela quebrou! Se alguém voltar a aparecer lá, ele entra.',7)}}
+      else if(B.quebraT>0){B.quebraT-=dt;if(B.quebraT<=0){B.ativo=false;B.pisc=0;B.t=14+Math.random()*8}}
+      else{B.janT+=dt;if(B.janT>=B.encara){susto('batedor','batedor_entrou');return}}
     }
   }
-  if(G.noite>=2){if(FJ.dur>0)FJ.dur-=dt;else{FJ.t-=dt;if(FJ.t<=0){if(!B.ativo&&!B.pre&&G.chico.estado!=='janela'){FJ.dur=2.8;Som.susto();FJ.t=26+Math.random()*24}else FJ.t=6}}}
+  if(G.noite>=2){if(FJ.dur>0){FJ.dur-=dt;if(FJ.ent&&FJ.dur<=0){susto('fura','fura_janela');return}if(FJ.dur<=0)FJ.ent=false}else{FJ.t-=dt;if(FJ.t<=0){if(!B.ativo&&!B.pre&&G.chico.estado!=='janela'){FJ.ent=G.quebrada;FJ.pisc=0;FJ.dur=G.quebrada?8:2.8;Som.susto();FJ.t=26+Math.random()*24}else FJ.t=6}}}
   const C=G.chico;
   if(N.chico>0){
     C.cool=Math.max(0,C.cool-dt);
@@ -943,9 +998,12 @@ function atualizaJogo(dt){
       }
     }else if(C.estado==='janela'){
       C.janT+=dt;
-      if(C.janT>=C.encara){C.jt+=dt;if(C.jt>=1.1){C.jt=0;G.janela+=0.04;Som.vidro(0);Som.estalo()}}
-      if(G.janela>=1||C.janT>C.encara+7){susto('chico');return}
-      if(C.pisc>=2){C.estado='banheiro';C.fase=0;C.t=9+Math.random()*6;C.cool=12}
+      if(!G.quebrada){
+        if(C.janT>=C.encara){C.jt+=dt;if(C.jt>=1.1){C.jt=0;G.janela+=0.04;Som.vidro(0);Som.estalo()}}
+        if(G.janela>=1||C.janT>C.encara+7){G.janela=1;G.quebrada=true;C.entra=2.5;Som.vidro(0);Som.estalo();Som.tom(90,0.8,0.4,{tipo:'sawtooth',f2:40})}
+      }else if(C.entra>0){C.entra-=dt;if(C.entra<=0){susto('chico','chico_janela');return}}
+      else if(C.janT>=C.encara){susto('chico','chico_janela');return}
+      if(C.pisc>=2){C.entra=0;C.estado='banheiro';C.fase=0;C.t=9+Math.random()*6;C.cool=12}
     }
   }
   if(G.paralisia>0)return;
@@ -955,12 +1013,12 @@ function atualizaJogo(dt){
   }else if(N.fofo>0){
     if(f.saiu){f.espera+=dt;if(f.espera>3){f.naSala=true;f.salaT=0;f.luz=0;G.panAlvo=160;G.camAberta=false;G.atras=false;G.lanterna=false;Som.risada()}}
     else{
-      const d=(G.camAberta&&G.cam==='quarto'?-6:0)+(G.radio.on?-10:0);
+      const d=(G.radio.on?-16:0);
+      if(!(G.camAberta&&G.cam==='quarto'))G.radio.on=false;
       f.raiva=clamp(f.raiva+((N.fofo+extra)*0.2+d)*dt,0,100);
       if(f.raiva>=100){f.raiva=100;f.saiu=true;f.espera=0}
     }
   }
-  if(G.radio.on){G.radio.t-=dt;if(G.radio.t<=0){Som.nana();G.radio.t=9}}
 }
 function susto(quem,motivo){
   G.tela='susto';G.assassino=quem;G.motivo=motivo||quem;G.sustoT=0;G.camAberta=false;G.lanterna=false;
@@ -993,13 +1051,14 @@ function mostra(nome){
     <dt>Energia</dt><dd>Portas, luzes, câmeras e lanterna gastam energia. Se zerar, tudo se apaga.</dd>
     <dt>Fura Caxumba</dt><dd>Vem pela esquerda, com uma faca. Acenda a luz e feche a porta se ele estiver ali. Raramente usa a ventilação. Às vezes aparece na janela só para assustar.</dd>
     <dt>Xupista</dt><dd>Vem pela direita e também pela ventilação, fazendo barulho no duto. Mesma regra na porta da direita.</dd>
-    <dt>Fofo</dt><dd>Ele se irrita com o tempo. Toque o rádio (música faz ele dormir, mas gasta energia) e olhe a câmera 1. Se ele entrar na sala, você perde.</dd>
+    <dt>Fofo</dt><dd>Ele se irrita com o tempo. Na câmera 1 segure o botão TOCAR MÚSICA (como a caixinha da Marionete): a barra enche (não gasta energia). Se a barra zerar, ele sai do quarto. Se ele entrar na sala, você perde.</dd>
     <dt>Chico Arranca Rosto</dt><dd>Mora no banheiro (câmera 8). A porta vai abrindo e ele vai saindo. Quando correr pelo corredor oeste, feche a porta da esquerda. Na janela ele primeiro te encara e depois pula no vidro: pisque a luz 2 vezes.</dd>
     <dt>ZeMiau</dt><dd>Desce do teto da sala. Se ficar 5 segundos, você paralisa e perde. Segure a lanterna nele.</dd>
-    <dt>Nabuco</dt><dd>Aparece na câmera de fora (11) e depois bate na janela até quebrar. Pisque a luz 5 vezes para ele sair. O vidro não se conserta.</dd>
-    <dt>Ventilação</dt><dd>Fica atrás de você: use a barra do topo para virar. Acenda a luz do duto e feche a grade se tiver algo ali. A câmera 12 mostra o duto. Fechar gasta pouca energia.</dd>
+    <dt>Nabuco</dt><dd>Anda pelo jardim (câmera 10), vai até a janela e bate nela. Pisque a luz 5 vezes para ele sair. Se o vidro quebrar, ele não entra na hora, mas a janela fica quebrada para sempre: depois disso, quando o Nabuco, o Fura Caxumba (3 piscadas) ou o Chico (2 piscadas) aparecerem lá e te encararem por um tempo, eles entram e você perde.</dd>
+    <dt>Calor</dt><dd>A sala esquenta com o tempo (veja a temperatura no canto esquerdo). Vire para trás e ligue o AR da ventilação (o ventilador à esquerda, ou a tecla J): gasta energia, mas esfria. Se passar de 70 graus a tela pisca e o ZeMiau aparece bem mais.</dd>
+    <dt>Ventilação</dt><dd>Fica atrás de você: use a barra do topo para virar. Acenda a luz do duto e feche a grade se tiver algo ali. A câmera 11 mostra o interior do duto. Fechar gasta pouca energia.</dd>
     <dt>Apagão</dt><dd>Sem energia, o Fofo vem na escuridão. Só os olhos dele aparecem.</dd>
-    <dt>Controles</dt><dd>Passe o mouse no computador da mesa (ou na barra de baixo) para abrir e fechar as câmeras; nelas, clique na planta para trocar. Botões vermelho (porta) e amarelo (luz) ao lado das portas. Clique no rádio da mesa. Segure a tela para a lanterna. Teclado: A e D portas, Q e E luzes, Espaço câmeras, 1 a 9, 0, - e = trocam câmera, V virar, G e H ventilação, R rádio, F lanterna, P pausa.</dd>
+    <dt>Controles</dt><dd>Passe o mouse no computador da mesa (ou na barra de baixo) para abrir e fechar as câmeras; nelas, clique na planta para trocar. Botões vermelho (porta) e amarelo (luz) ao lado das portas. Segure a tela para a lanterna. Teclado: A e D portas, Q e E luzes, Espaço câmeras, 1 a 9, 0, - e = trocam câmera, V virar, G, H e J ventilação (fechar, luz, ar), R rádio, F lanterna, P pausa.</dd>
   </dl><div class="acoes">${bt('menu','Voltar',true)}</div>`;
   if(nome==='intro'){const b=BILHETES[G.noite-1];h=`<h2>Noite ${G.noite}</h2><div class="bilhete"><p>${b[0]}</p><p style="text-align:left">${b[1]}</p><p>Zé, o guarda anterior</p></div><div class="acoes">${bt('turno','Começar o turno',true)}${bt('menu','Menu')}</div>`}
   if(nome==='pausa')h=`<h2>Jogo pausado</h2><div class="acoes">${bt('voltar','Voltar ao turno',true)}${bt('menu','Sair para o menu')}</div>`;
@@ -1039,11 +1098,11 @@ addEventListener('keydown',e=>{
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   if(k==='a')alternaPorta('E');else if(k==='d')alternaPorta('D');else if(k==='q')alternaLuz('E');else if(k==='e')alternaLuz('D');
   else if(k===' '||k==='s')alternaCam();else if(k==='f')lanterna(true);
-  else if(k==='v')alternaAtras();else if(k==='g')ventFecha();else if(k==='h')ventLuz();else if(k==='r')radioToggle();
+  else if(k==='v')alternaAtras();else if(k==='g')ventFecha();else if(k==='h')ventLuz();else if(k==='j')ventAr();else if(k==='r')musica(true);
   else{const ix='1234567890-='.indexOf(k);if(ix>=0)mudaCam(ORDEM[ix])}
   atualizaBotoes();
 });
-addEventListener('keyup',e=>{if(e.key.toLowerCase()==='f')lanterna(false);if(e.key===' '&&jogando())e.preventDefault()});
+addEventListener('keyup',e=>{if(e.key.toLowerCase()==='r')musica(false);if(e.key.toLowerCase()==='f')lanterna(false);if(e.key===' '&&jogando())e.preventDefault()});
 
 function ponto(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
 let arrasto=null;
@@ -1051,11 +1110,11 @@ cv.addEventListener('pointerdown',e=>{
   Som.iniciar();if(!livre())return;const p=ponto(e);
   if(dentro(p,BARRA,10)){if(G.relogio>=hoverCool){alternaCam();atualizaBotoes()}return}
   if(!G.camAberta&&dentro(p,TOPO,8)){if(G.relogio>=hoverCool)alternaAtras();return}
+  if(G.camAberta&&G.cam==='quarto'&&dentro(p,BTNM,6)){musica(true);try{cv.setPointerCapture(e.pointerId)}catch(_){}return}
   if(G.camAberta){for(const id of ORDEM){const q=retMapa(id);if(p.x>=q.x&&p.x<=q.x+q.w&&p.y>=q.y&&p.y<=q.y+q.h){mudaCam(id);atualizaBotoes();return}}return}
-  if(G.atras){const I=PV;if(p.x>=I.x-12&&p.x<=I.x+88&&p.y>=I.y&&p.y<=I.y+176){if(p.y<I.y+88)ventFecha();else ventLuz()}return}
+  if(G.atras){const I=PV;if(p.x>=I.x-12&&p.x<=I.x+88&&p.y>=I.y&&p.y<=I.y+176){if(p.y<I.y+88)ventFecha();else ventLuz()}else if(dentro(p,PAR,6))ventAr();return}
   const x=p.x+G.pan;
   for(const l of['E','D']){const I=INTERRUPTORES[l];if(x>=I.x-12&&x<=I.x+88&&p.y>=I.y&&p.y<=I.y+176){p.y<I.y+88?alternaPorta(l):alternaLuz(l);atualizaBotoes();return}}
-  if(x>=1036&&x<=1156&&p.y>=496&&p.y<=592){radioToggle();return}
   if(G.pendurado.estado==='sala'||(x>=620&&x<=980&&p.y>=100&&p.y<=360)){lanterna(true);try{cv.setPointerCapture(e.pointerId)}catch(_){}return}
   if(dentro(p,{x:505-G.pan,y:462,w:170,h:128})){if(G.relogio>=hoverCool){abreCam();atualizaBotoes()}return}
   arrasto={x:p.x,pan:G.pan};try{cv.setPointerCapture(e.pointerId)}catch(_){}
@@ -1068,7 +1127,7 @@ cv.addEventListener('pointermove',e=>{
   else if(arrasto)G.panAlvo=clamp(arrasto.pan+(arrasto.x-p.x)*1.4,0,MUNDO-W);
 });
 cv.addEventListener('pointerleave',()=>{hoverCam=false;hoverTopo=false});
-['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{arrasto=null;if(G.lanterna)lanterna(false)}));
+['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{arrasto=null;musica(false);if(G.lanterna)lanterna(false)}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pausar();Som.silencio()}});
 
 let estadoBotoes='';
@@ -1099,6 +1158,20 @@ function montaAtras(){
   teia(c,0,78,190,1,1);teia(c,W,78,170,-1,1);
   acabamento(c,{lx:640,ly:320,raio:1000,seed:11});
 }
+const PAR={x:150,y:360,w:150,h:120};
+function desenhaPainelAr(c){
+  const P=PAR,on=G.vent.ar,t=G.relogio;
+  ret(c,P.x,P.y,P.w,P.h,'#26292b');ret(c,P.x+5,P.y+5,P.w-10,P.h-10,'#3c4144');
+  c.save();c.translate(P.x+P.w/2,P.y+50);
+  elipse(c,0,0,36,36,'#111');
+  if(on){c.shadowColor='#7fd6ff';c.shadowBlur=18}
+  c.rotate(on?t*14:0);
+  for(let i=0;i<4;i++){c.rotate(Math.PI/2);elipse(c,0,-18,10,19,on?'#bfe9ff':'#6b7276')}
+  c.restore();
+  elipse(c,P.x+P.w/2,P.y+50,6,6,'#222');
+  ret(c,P.x+P.w/2-34,P.y+92,68,16,on?'#1f6f9c':'#202325');
+  texto(c,on?'AR LIGADO':'AR: DESLIGADO',P.x+P.w/2,P.y+104,15,on?'#e6f7ff':'#a8aeb2','center');
+}
 function desenhaPainelV(c){
   const I=PV;
   ret(c,I.x,I.y,76,176,'#1b1009');ret(c,I.x+5,I.y+5,66,166,'#4a2e18');
@@ -1124,7 +1197,7 @@ function desenhaVistaAtras(){
   const p=V.p;
   if(p>0.01){const hh=VENT.h*p;ret(c,VENT.x,VENT.y,VENT.w,hh,'#5a5a56');ret(c,VENT.x,VENT.y+hh-6,VENT.w,6,'#2e2e2b');
     for(let x=VENT.x+20;x<VENT.x+VENT.w;x+=60)elipse(c,x,VENT.y+Math.min(hh-14,20),4,4,'#2a2a28')}
-  desenhaPainelV(c);
+  desenhaPainelV(c);desenhaPainelAr(c);
   const f=0.5+Math.sin(t*9)*0.015,g=c.createRadialGradient(640,380,80,640,380,820);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${f+0.25})`);ret(c,0,0,W,H,g);
   if(V.luz){c.save();c.globalCompositeOperation='lighter';const gl=c.createRadialGradient(640,VENT.y+VENT.h/2,10,640,VENT.y+VENT.h/2,300);gl.addColorStop(0,'rgba(255,246,200,.25)');gl.addColorStop(1,'rgba(255,246,200,0)');ret(c,0,0,W,H,gl);c.restore()}
 }
@@ -1189,13 +1262,15 @@ function hud(){
   const c=ctx,h=Math.floor(G.t/SEG_HORA);
   c.save();c.shadowColor='#000';c.shadowBlur=8;
   texto(c,`${h===0?12:h} AM`,W-44,92,54,'#f2ead2','right');texto(c,`NOITE ${G.noite}`,W-44,132,34,'#f2ead2','right');
-  const uso=1+G.portas.E.fechada+G.portas.D.fechada+G.luzes.E+G.luzes.D+G.camAberta+G.lanterna+G.radio.on+G.vent.fechada+G.vent.luz;
+  const uso=1+G.portas.E.fechada+G.portas.D.fechada+G.luzes.E+G.luzes.D+G.camAberta+G.lanterna+G.vent.fechada+G.vent.luz+G.vent.ar;
   const ex=44,ey=G.camAberta?52:640;
   texto(c,`ENERGIA ${Math.ceil(G.energia)}%`,ex,ey,48,G.energia<20?'#ff5a5a':'#f2ead2');
   texto(c,'USO',ex,ey+42,32,'#f2ead2');
+  {const tp=Math.round(22+G.calor*0.2);texto(c,`${tp}°C`,44,G.camAberta?146:96,52,G.calor>70?'#ff5a5a':G.calor>45?'#e8c53e':'#9ed7ff','left')}
   for(let i=0;i<Math.min(uso,5);i++)ret(c,ex+64+i*20,ey+28,15,28,G.apagao?'#222':i<2?'#6fd17a':i<3?'#e8c53e':'#e2474b');
   if(G.pendurado.estado==='sala'&&G.camAberta&&Math.sin(G.relogio*10)>0)texto(c,'ALGO ENTROU NA SALA!',640,210,40,'#ff5a5a','center');
   if((G.batedor.ativo||(G.chico.estado==='janela'&&G.chico.janT>=G.chico.encara))&&G.camAberta&&Math.sin(G.relogio*10)>0)texto(c,'BATIDAS NA JANELA!',640,250,40,'#ff5a5a','center');
+  if(G.calor>70&&!G.apagao&&Math.sin(G.relogio*23)*Math.sin(G.relogio*7.3)>(G.calor>90?0.15:0.5))ret(c,0,0,W,H,'rgba(0,0,0,.88)');
   if(G.paralisia>0){ret(c,0,0,W,H,'rgba(0,0,24,.4)');texto(c,'PARALISADO',640,360,96,'#cfe0ff','center')}
   if(G.pendurado.estado==='sala'&&!G.camAberta&&Math.sin(G.relogio*6)>-0.3)texto(c,'SEGURE A TELA (OU A TECLA F): LANTERNA!',640,200,34,'#ff9a5a','center');
   if(G.avisoT>0)texto(c,G.aviso,640,G.camAberta?150:130,31,'#ffd98a','center','VT323',820);
